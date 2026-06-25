@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home | AI Spam Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="nav-bar">
+        <div class="logo">🛡️ AI Spam Detection System</div>
+
+        <div class="nav-links">
+            <a href="/"><button>🏠 Home</button></a>
+            <a href="/history"><button class="secondary-btn">📜 History</button></a>
+            <a href="/dashboard"><button class="secondary-btn">📊 Dashboard</button></a>
+            <a href="/logout"><button class="delete-btn">🚪 Logout</button></a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>👋 Welcome, {{ session['username'] }}</h1>
+
+        <p>
+            Detect suspicious, unwanted, or harmful messages using Machine Learning.
+        </p>
+    </div>
+
+    <div class="form-area">
+
+        <form method="POST">
+
+            <textarea
+                name="message"
+                id="messageBox"
+                maxlength="2000"
+                placeholder="Type or paste your message here..."
+                required></textarea>
+
+            <p id="counter">0 / 2000 characters</p>
+
+            <br>
+
+            <button type="submit">🛡️ Analyze Message</button>
+
+        </form>
+
+    </div>
+
+    {% if result %}
+
+    <div class="result-card {% if result == 'Spam' %}spam-result{% endif %}">
+
+        <p class="result-title">Prediction Result</p>
+
+        {% if result == "Spam" %}
+
+        <div class="result-main spam">🚫 Spam Message</div>
+
+        <p>
+            This message looks suspicious. It may contain scam, promotional, or harmful content.
+        </p>
+
+        {% else %}
+
+        <div class="result-main notspam">✅ Not Spam Message</div>
+
+        <p>
+            This message appears to be safe and does not show strong spam patterns.
+        </p>
+
+        {% endif %}
+
+        {% if confidence %}
+        <span class="confidence-pill">
+            Confidence: {{ confidence }}%
+        </span>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="info-grid">
+
+        <div class="info-card">
+
+            <h2>About Spam Detection</h2>
+
+            <p>
+                Spam detection is the process of identifying unwanted, suspicious, or harmful
+                messages such as fake offers, phishing attempts, fraud messages, advertisements,
+                and malicious links. This system uses a machine learning model to analyse text
+                patterns and classify messages as Spam or Not Spam.
+            </p>
+
+            <br>
+
+            <h3>Common Types of Spam</h3>
+
+            <div class="spam-types">
+
+                <div class="type-card">
+                    <h4>📢 Advertising Spam</h4>
+                    <p>Promotional messages sent repeatedly without user interest.</p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🎣 Phishing</h4>
+                    <p>Fraud messages that try to steal passwords or personal details.</p>
+                </div>
+
+                <div class="type-card">
+                    <h4>🎁 Fake Offers</h4>
+                    <p>Messages promising prizes, money, coupons, or rewards.</p>
+                </div>
+
+                <div class="type-card">
+                    <h4>⚠️ Malicious Links</h4>
+                    <p>Messages containing unsafe links or harmful attachments.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="model-card">
+
+            <h2>How This System Works</h2>
+
+            <p>
+                The message entered by the user is converted into numerical features using
+                Natural Language Processing. Then the trained machine learning model predicts
+                whether the message is Spam or Not Spam.
+            </p>
+
+            <br>
+
+            <p><b>Algorithm:</b> Multinomial Naive Bayes</p>
+            <p><b>Vectorizer:</b> CountVectorizer / TF-IDF</p>
+            <p><b>Use Case:</b> Email filtering, SMS protection, and message safety checking</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        AI Spam Detection System | Flask + MySQL + Machine Learning
+    </div>
+
+</div>
+
+<script>
+const messageBox = document.getElementById("messageBox");
+const counter = document.getElementById("counter");
+
+messageBox.addEventListener("input", function() {
+    counter.innerText = messageBox.value.length + " / 2000 characters";
+});
+</script>
+
+</body>
+</html>

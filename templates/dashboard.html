@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | AI Spam Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="nav-bar">
+        <div class="logo">📊 AI Dashboard</div>
+
+        <div class="nav-links">
+            <a href="/"><button class="secondary-btn">🏠 Home</button></a>
+            <a href="/history"><button class="secondary-btn">📜 History</button></a>
+            <a href="/logout"><button class="delete-btn">🚪 Logout</button></a>
+        </div>
+    </div>
+
+    <h1>Spam Detection Dashboard</h1>
+
+    <p>Real-time overview of analysed messages and system performance.</p>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>📩 Total Messages</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🚫 Spam Messages</h3>
+            <p class="spam">{{ spam }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>✅ Safe Messages</h3>
+            <p class="notspam">{{ notspam }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>👥 Registered Users</h3>
+            <p>{{ users }}</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="chart-box">
+
+            <h2>Spam vs Not Spam</h2>
+
+            <canvas id="spamChart"></canvas>
+
+        </div>
+
+        <div class="system-card">
+
+            <h2>System Status</h2>
+
+            <p><b>Total Messages Analysed:</b> {{ total }}</p>
+            <p><b>Spam Messages Found:</b> {{ spam }}</p>
+            <p><b>Safe Messages Found:</b> {{ notspam }}</p>
+            <p><b>Model Accuracy:</b> 95%+</p>
+            <p><b>ML Model:</b> Multinomial Naive Bayes</p>
+            <p><b>Database:</b> MySQL</p>
+            <p><b>Application Status:</b> Active</p>
+
+            <br>
+
+            <h2>Real-Life Use</h2>
+
+            <p>
+                This system can be used in email services, SMS filtering,
+                customer support platforms, and messaging applications to
+                reduce unwanted or harmful messages.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Dashboard powered by Flask, MySQL, Scikit-Learn, and Chart.js.
+    </div>
+
+</div>
+
+<script>
+const ctx = document.getElementById('spamChart');
+
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Spam', 'Not Spam'],
+        datasets: [{
+            data: [{{ spam }}, {{ notspam }}],
+            backgroundColor: ['#fb7185', '#4ade80'],
+            borderColor: '#0f172a',
+            borderWidth: 3
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#e5e7eb',
+                    font: {
+                        size: 14
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

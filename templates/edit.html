@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Message | AI Spam Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="nav-bar">
+        <div class="logo">✏️ Edit Message</div>
+
+        <div class="nav-links">
+            <a href="/history"><button class="secondary-btn">📜 Back to History</button></a>
+            <a href="/"><button class="secondary-btn">🏠 Home</button></a>
+        </div>
+    </div>
+
+    <h1>Edit & Recheck Message</h1>
+
+    <p>
+        Update the message below. The AI model will analyse it again and update the result.
+    </p>
+
+    <div class="form-area">
+
+        <form method="POST">
+
+            <textarea name="message" required>{{ data[1] }}</textarea>
+
+            <br><br>
+
+            <button type="submit">💾 Update & Recheck</button>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+        After updating, the message result will be recalculated automatically.
+    </div>
+
+</div>
+
+</body>
+</html>

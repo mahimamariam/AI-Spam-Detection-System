@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Message History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <h1>📜 Message History</h1>
+
+    <h3>Total Records: {{ data|length }}</h3>
+
+    <input type="text"
+           id="searchInput"
+           placeholder="🔍 Search messages..."
+           onkeyup="searchTable()">
+
+    <br><br>
+
+    <table id="historyTable">
+
+        <tr>
+            <th>ID</th>
+            <th>Message</th>
+            <th>Result</th>
+            <th>Checked On</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+
+            <td>{{ row[0] }}</td>
+
+            <td>{{ row[1] }}</td>
+
+            <td>
+
+                {% if row[2] == "Spam" %}
+                    <span class="spam">🚫 Spam</span>
+                {% else %}
+                    <span class="notspam">✅ Not Spam</span>
+                {% endif %}
+
+            </td>
+
+            <td>{{ row[3].strftime('%d-%b-%Y %I:%M %p') }}</td>
+
+            <td>
+                <a href="/edit/{{ row[0] }}">
+                    <button>Edit</button>
+                </a>
+            </td>
+
+            <td>
+                <a href="/delete/{{ row[0] }}"
+                   onclick="return confirm('Are you sure you want to delete this record?')">
+                    <button class="delete-btn">
+                        Delete
+                    </button>
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <a href="/download">
+        <button>📥 Download CSV</button>
+    </a>
+
+    <a href="/">
+        <button>🏠 Home</button>
+    </a>
+
+    <a href="/dashboard">
+        <button>📊 Dashboard</button>
+    </a>
+
+    <a href="/logout">
+        <button class="delete-btn">
+            🚪 Logout
+        </button>
+    </a>
+
+</div>
+
+<script>
+
+function searchTable() {
+
+    let input =
+        document.getElementById("searchInput");
+
+    let filter =
+        input.value.toUpperCase();
+
+    let table =
+        document.getElementById("historyTable");
+
+    let tr =
+        table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+
+        let td =
+            tr[i].getElementsByTagName("td")[1];
+
+        if (td) {
+
+            let txtValue =
+                td.textContent || td.innerText;
+
+            if (
+                txtValue.toUpperCase().indexOf(filter) > -1
+            ) {
+                tr[i].style.display = "";
+            }
+            else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+
+
+
+</script>
+
+</body>
+
+</html>

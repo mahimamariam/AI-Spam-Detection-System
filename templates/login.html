@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | AI Spam Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="auth-wrapper">
+
+        <div class="auth-logo">🛡️</div>
+
+        <h1>AI Spam Detection System</h1>
+
+        <p>
+            Secure login and registration for your intelligent spam detection platform.
+        </p>
+
+        <div class="auth-tabs">
+            <button onclick="showLogin()">Login</button>
+            <button class="secondary-btn" onclick="showRegister()">Register</button>
+        </div>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <div id="loginForm" class="form-box active">
+
+            <h2>Welcome Back</h2>
+
+            <form method="POST" action="/login">
+
+                <input type="text" name="username" placeholder="Username" required>
+
+                <br><br>
+
+                <input type="password" name="password" placeholder="Password" required>
+
+                <br><br>
+
+                <button type="submit">Login →</button>
+
+            </form>
+
+        </div>
+
+        <div id="registerForm" class="form-box">
+
+            <h2>Create Account</h2>
+
+            <form method="POST" action="/register">
+
+                <input type="text" name="username" placeholder="Choose Username" required>
+
+                <br><br>
+
+                <input type="password" name="password" placeholder="Choose Password" required>
+
+                <br><br>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById("loginForm").classList.add("active");
+    document.getElementById("registerForm").classList.remove("active");
+}
+
+function showRegister() {
+    document.getElementById("registerForm").classList.add("active");
+    document.getElementById("loginForm").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
